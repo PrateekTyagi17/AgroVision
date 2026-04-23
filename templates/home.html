@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Plant Disease Detection - Home{% endblock pagetitle %}
+{% block body %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(21, 128, 61, 0.1) 100%);
+        padding: 6rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%2322c55e" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%2315803d" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        pointer-events: none;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.25rem;
+        color: var(--text-light);
+        margin-bottom: 2rem;
+        max-width: 600px;
+    }
+
+    .model-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .model-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-green), var(--dark-green));
+    }
+
+    .model-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        border-color: var(--primary-green);
+    }
+
+    .model-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+        box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+    }
+
+    .model-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+    }
+
+    .model-description {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stats-section {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        margin: 4rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-green);
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    .features-section {
+        padding: 4rem 0;
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--light-green);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.5rem;
+        color: var(--primary-green);
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .model-card {
+            margin-bottom: 2rem;
+        }
+    }
+</style>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title text-gradient">Advanced Plant Disease Detection</h1>
+                <p class="hero-subtitle">Harness the power of AI to identify plant diseases instantly. Upload a photo of your plant and get accurate diagnosis with prevention recommendations.</p>
+                <a href="/index" class="btn btn-primary btn-lg px-4 py-3">
+                    <i class="fas fa-camera me-2"></i>Start Detection
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="/static/uploads/plant-detection-hero.png" alt="Plant Disease Detection" class="img-fluid" style="max-width: 500px;" onerror="this.style.display='none'">
+                <div style="width: 400px; height: 300px; background: linear-gradient(135deg, var(--light-green), #bbf7d0); border-radius: 20px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-leaf" style="font-size: 8rem; color: var(--primary-green); opacity: 0.6;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <h2 class="display-5 fw-bold text-gradient mb-3">AI Models Available</h2>
+            <p class="lead text-muted">Choose from our advanced AI models trained on extensive plant disease datasets</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+            <a href="/index" class="text-decoration-none">
+                <div class="model-card h-100">
+                    <div class="model-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="model-title">VGG16</h3>
+                    <p class="model-description">Deep convolutional neural network for accurate image classification</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <a href="/rnn" class="text-decoration-none">
+                <div class="model-card h-100">
+                    <div class="model-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="model-title">RNN</h3>
+                    <p class="model-description">Recurrent neural network for sequential pattern recognition</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <a href="/vision-transformer" class="text-decoration-none">
+                <div class="model-card h-100">
+                    <div class="model-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="model-title">Vision Transformer</h3>
+                    <p class="model-description">Transformer-based architecture for advanced image understanding</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <a href="/capsule-network" class="text-decoration-none">
+                <div class="model-card h-100">
+                    <div class="model-icon">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <h3 class="model-title">Capsule Network</h3>
+                    <p class="model-description">Dynamic routing for better spatial relationships</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 stat-item">
+                <span class="stat-number">95%</span>
+                <span class="stat-label">Accuracy Rate</span>
+            </div>
+            <div class="col-md-3 stat-item">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Plant Diseases</span>
+            </div>
+            <div class="col-md-3 stat-item">
+                <span class="stat-number">10K+</span>
+                <span class="stat-label">Images Trained</span>
+            </div>
+            <div class="col-md-3 stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Available</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Why Choose AgroVision?</h2>
+                <p class="lead text-muted">Cutting-edge technology meets agricultural expertise</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Instant Results</h4>
+                    <p class="text-muted">Get disease diagnosis and prevention tips in seconds with our optimized AI models.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">High Accuracy</h4>
+                    <p class="text-muted">Trained on extensive datasets with 95%+ accuracy across multiple plant species.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Mobile Friendly</h4>
+                    <p class="text-muted">Access our service from any device - smartphone, tablet, or desktop computer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h2 class="display-5 fw-bold mb-4">Sample Disease Detections</h2>
+            <p class="lead text-muted mb-4">See how our AI identifies various plant diseases</p>
+        </div>
+    </div>
+    <div class="row g-4 justify-content-center">
+        <div class="col-lg-3 col-md-4">
+            <div class="card h-100">
+                <img src="/static/uploads/2.png" class="card-img-top" alt="Disease Sample 1" style="height: 200px; object-fit: cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23f0f0f0%22/><text x=%22100%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23666%22>Sample Image</text></svg>'">
+                <div class="card-body text-center">
+                    <h6 class="card-title">Leaf Spot Disease</h6>
+                    <p class="card-text small text-muted">Detected with 98% confidence</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4">
+            <div class="card h-100">
+                <img src="/static/uploads/3.png" class="card-img-top" alt="Disease Sample 2" style="height: 200px; object-fit: cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23f0f0f0%22/><text x=%22100%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23666%22>Sample Image</text></svg>'">
+                <div class="card-body text-center">
+                    <h6 class="card-title">Powdery Mildew</h6>
+                    <p class="card-text small text-muted">Detected with 96% confidence</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4">
+            <div class="card h-100">
+                <img src="/static/uploads/4.png" class="card-img-top" alt="Disease Sample 3" style="height: 200px; object-fit: cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23f0f0f0%22/><text x=%22100%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23666%22>Sample Image</text></svg>'">
+                <div class="card-body text-center">
+                    <h6 class="card-title">Bacterial Blight</h6>
+                    <p class="card-text small text-muted">Detected with 94% confidence</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-4">
+            <div class="card h-100">
+                <img src="/static/uploads/5.png" class="card-img-top" alt="Disease Sample 4" style="height: 200px; object-fit: cover;" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23f0f0f0%22/><text x=%22100%22 y=%22100%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23666%22>Sample Image</text></svg>'">
+                <div class="card-body text-center">
+                    <h6 class="card-title">Fungal Infection</h6>
+                    <p class="card-text small text-muted">Detected with 97% confidence</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock body %}
